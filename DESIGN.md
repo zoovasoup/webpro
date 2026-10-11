@@ -20,11 +20,11 @@ colors:
   selection-ink: "#0c4a6e"
   chip-hover: "#f0f9ff"
   code-bg: "#0f172a"
+  code-bar: "#0b1120"
   code-line: "#1e293b"
+  code-dot: "#334155"
   code-text: "#cbd5e1"
   code-muted: "#94a3b8"
-  code-bar: "#0b1120"
-  code-dot: "#334155"
   code-prompt: "#7dd3fc"
   code-path: "#f0abfc"
   code-output: "#e2e8f0"
@@ -208,8 +208,8 @@ A near-neutral paper system with one signal hue and one dark instrument.
 - **Note Gray** (#525252): Body copy and nav links at rest.
 - **Fine Gray** (#737373): Dates, metadata, footer, secondary labels.
 - **Hairline** (#e5e5e5): Section rules, chip borders, card borders.
-- **Hairline Strong** (#d4d4d4): Input borders, outlined button borders, avatar edge, nav CTA border.
-- **Line Dashed** (#c7c7c7): Scrollbar thumb, legacy dashed rule.
+- **Hairline Strong** (#d4d4d4): Input borders, outlined button borders, avatar edge, nav CTA border, scrollbar thumb.
+- **Line Dashed** (#c7c7c7): Scrollbar gradient, legacy dashed rule.
 - **Bracket Gray** (#a3a3a3): Section-heading bracket corners.
 
 ### Dark Instrument
@@ -227,6 +227,8 @@ A near-neutral paper system with one signal hue and one dark instrument.
 
 **The One Signal Rule.** Sky is a pointer, not a surface. If a region larger than a pill is sky-filled, the system has drifted.
 
+**The Token Rule.** Every color in `css/style.css` is a `:root` custom property. Raw hex and rgba values appear only inside the `:root` block; shadows and translucent overlays that cannot be expressed as a flat token are the one exception and stay inline.
+
 ## Typography
 
 **Display Font:** Figtree (with ui-sans-serif, system-ui, sans-serif)
@@ -241,13 +243,15 @@ A near-neutral paper system with one signal hue and one dark instrument.
 - **Headline Small** (700, 1.6rem, 1.15): Section titles below 900px.
 - **Title** (600, 18px, 1.15): Project names and card headings.
 - **Lead** (400, 17px, 1.55): The hero statement.
-- **Body** (400, 16px, 1.7): Section prose at 68ch maximum.
+- **Body** (400, 16px, 1.7): Section prose at 62ch maximum.
 - **Body Small** (400, 14px, 1.55): Article descriptions and list rows.
 - **Small** (400, 13px, 1.6): Buttons, badges, secondary controls.
 - **Label** (JetBrains Mono 500, 12px, 0.02em): Handles, dates, technology lists, footer, filter labels. Uppercase 12px at 0.12em only for section sub-labels.
-- **Base** (400, 15px, 1.6): Navigation, email-style metadata, and the page default before a role takes over.
+- **Base** (400, 15px, 1.6): Navigation, metadata, and the page default before a role takes over.
 
 **The Mono Is Metadata Rule.** Monospace never carries a paragraph. If JetBrains Mono appears, it is code, a label, a date, or a measurement.
+
+**The Measure Rule.** Prose stays at or under 62ch. The rail gives the content column more room than a paragraph can use; the cap is what keeps the reading rhythm.
 
 ## Layout
 
@@ -300,7 +304,7 @@ Corners describe the object: project cards 16px, avatars and lead containers 14p
 - **Labels:** 12px mono Note Gray, inline with the control.
 
 ### Navigation
-- Sticky, 64px tall (56px on mobile), white at 86% opacity with a 14px backdrop blur and a bottom hairline. The brand sits left with an 8px sky dot ringed by #e0f2fe; links sit right at 14px/500 in Note Gray, 6px 10px radius, hovering to Sheet Muted and Ink. A boxed 13px/600 GitHub CTA with a 4px radius sits at the far right. The CTA hides below 768px; links stay in one row at 12px on mobile.
+- Sticky, 64px tall (56px on mobile), white at 86% opacity with a 14px backdrop blur and a bottom hairline. The brand sits left with an 8px sky dot ringed by #e0f2fe; links sit right at 14px/500 in Note Gray, 6px 10px radius, hovering to Sheet Muted and Ink. A boxed 13px/600 GitHub CTA with a 4px radius sits at the far right and inverts to ink on hover. The CTA hides below 768px; links stay in one row at 12px on mobile.
 
 ### Signature Terminal
 - A 460px dark slate panel in the profile header, with an 8px dot row and a mono window title. Content is a shell transcript: `$` prompts in #7dd3fc, output in #e2e8f0, paths in #f0abfc, and a blinking 6×12px cursor. Decorative to assistive technology because the same facts sit in the identity column.
@@ -319,6 +323,7 @@ Corners describe the object: project cards 16px, avatars and lead containers 14p
 - **Do** reserve #0f172a for the terminal and its tokens.
 - **Do** let project cards lift 2px and deepen their shadow on hover.
 - **Do** theme selection (#bae6fd/#0c4a6e), scrollbars, caret, and focus rings from the palette.
+- **Do** express every flat color as a `:root` token.
 
 ### Don't:
 - **Don't** fill a heading bar or section label with dark ink; headings are ink text on paper with brackets.
