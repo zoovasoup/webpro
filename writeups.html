@@ -15,14 +15,16 @@
       <a href="portfolio.html">Portfolio</a>
       <a href="profile.html">Profile</a>
     </div>
+    <a class="nav-cta" href="https://github.com/zoovasoup">GitHub</a>
   </nav>
 
   <header>
     <h1>Writeups</h1>
-    <p>Lorem ipsum dolor sit amet - consectetur adipiscing elit.</p>
+    <p>CTF writeups and notes.</p>
   </header>
 
   <section>
+    <h2>Filter</h2>
     <label>Filter by platform:
       <select id="filter-platform">
         <option value="all">All</option>
@@ -33,7 +35,7 @@
     <label>Filter by difficulty:
       <select id="filter-difficulty">
         <option value="all">All</option>
-        <option value="easy">Very Easy</option>
+        <option value="very-easy">Very Easy</option>
         <option value="easy">Easy</option>
         <option value="medium">Medium</option>
         <option value="hard">Hard</option>
@@ -42,7 +44,8 @@
   </section>
 
   <section>
-    <h2 class="sr-only">Writeup entries</h2>
+    <h2>All entries</h2>
+    <p id="empty-state" hidden>No writeups match these filters.</p>
     <article data-platform="lorem" data-difficulty="medium">
       <h3>Lorem Ipsum</h3>
       <p>Dolor - sit amet - Medium - 22 Jul 2026 - solved</p>
@@ -75,5 +78,26 @@
   <footer>
     <p>&copy; 2026 zoovasoup</p>
   </footer>
+
+  <script>
+    const platformFilter = document.getElementById('filter-platform');
+    const difficultyFilter = document.getElementById('filter-difficulty');
+    const entries = Array.from(document.querySelectorAll('article[data-platform]'));
+    const emptyState = document.getElementById('empty-state');
+
+    function applyFilters() {
+      let visible = 0;
+      for (const entry of entries) {
+        const platformMatch = platformFilter.value === 'all' || entry.dataset.platform === platformFilter.value;
+        const difficultyMatch = difficultyFilter.value === 'all' || entry.dataset.difficulty === difficultyFilter.value;
+        entry.hidden = !(platformMatch && difficultyMatch);
+        if (!entry.hidden) visible++;
+      }
+      emptyState.hidden = visible > 0;
+    }
+
+    platformFilter.addEventListener('change', applyFilters);
+    difficultyFilter.addEventListener('change', applyFilters);
+  </script>
 </body>
 </html>

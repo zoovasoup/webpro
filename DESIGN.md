@@ -11,42 +11,69 @@ colors:
   text-dim: "#737373"
   hairline: "#e5e5e5"
   hairline-strong: "#d4d4d4"
+  line-dashed: "#c7c7c7"
   bracket: "#a3a3a3"
   sky: "#0ea5e9"
   sky-ink: "#0369a1"
   sky-soft: "#e0f2fe"
+  selection: "#bae6fd"
+  selection-ink: "#0c4a6e"
+  chip-hover: "#f0f9ff"
   code-bg: "#0f172a"
   code-line: "#1e293b"
   code-text: "#cbd5e1"
   code-muted: "#94a3b8"
+  code-bar: "#0b1120"
+  code-dot: "#334155"
+  code-prompt: "#7dd3fc"
+  code-path: "#f0abfc"
+  code-output: "#e2e8f0"
 typography:
   display:
     fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2.5rem, 6vw, 3.5rem)"
+    fontSize: "clamp(3.25rem, 6.5vw, 5.75rem)"
     fontWeight: 800
-    lineHeight: 0.98
-    letterSpacing: "-0.04em"
-  hero-name:
-    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2.25rem, 4.8vw, 3rem)"
-    fontWeight: 800
-    lineHeight: 1
+    lineHeight: 0.92
     letterSpacing: "-0.04em"
   headline:
     fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.5rem"
+    fontSize: "1.75rem"
+    fontWeight: 700
+    lineHeight: 1.15
+    letterSpacing: "-0.035em"
+  headline-sm:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.6rem"
     fontWeight: 700
     lineHeight: 1.15
     letterSpacing: "-0.035em"
   title:
     fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "15px"
+    fontSize: "18px"
     fontWeight: 600
     lineHeight: 1.15
     letterSpacing: "-0.02em"
+  lead:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 400
+    lineHeight: 1.55
+    letterSpacing: "0em"
   body:
     fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "15px"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.7
+    letterSpacing: "0em"
+  body-sm:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 400
+    lineHeight: 1.55
+    letterSpacing: "0em"
+  small:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "13px"
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: "0em"
@@ -56,26 +83,47 @@ typography:
     fontWeight: 500
     lineHeight: 1.6
     letterSpacing: "0.02em"
+  base:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.6
+    letterSpacing: "0em"
+  display-mobile:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "3rem"
+    fontWeight: 800
+    lineHeight: 0.92
+    letterSpacing: "-0.04em"
+  name-mobile:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "2.5rem"
+    fontWeight: 800
+    lineHeight: 0.92
+    letterSpacing: "-0.04em"
 rounded:
+  xs: "4px"
   sm: "6px"
   md: "8px"
+  panel: "10px"
   lg: "12px"
   xl: "14px"
-  panel: "10px"
+  card: "16px"
   pill: "999px"
 spacing:
   xs: "8px"
   sm: "12px"
   md: "16px"
-  lg: "22px"
-  xl: "28px"
-  xxl: "44px"
+  lg: "20px"
+  xl: "32px"
+  xxl: "48px"
+  rail: "240px"
 components:
   button-primary:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.surface}"
     rounded: "{rounded.pill}"
-    padding: "8px 16px"
+    padding: "10px 20px"
   button-primary-hover:
     backgroundColor: "{colors.sky-ink}"
     textColor: "{colors.surface}"
@@ -87,15 +135,6 @@ components:
   button-outline-hover:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.surface}"
-  chip:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.body-text}"
-    rounded: "{rounded.pill}"
-    padding: "6px 10px"
-  card:
-    backgroundColor: "{colors.surface}"
-    rounded: "{rounded.lg}"
-    padding: "16px"
   nav-link:
     backgroundColor: "transparent"
     textColor: "{colors.text-muted}"
@@ -104,6 +143,26 @@ components:
   nav-link-hover:
     backgroundColor: "{colors.surface-muted}"
     textColor: "{colors.ink}"
+  nav-cta:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.xs}"
+    padding: "6px 12px"
+  nav-cta-hover:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.surface}"
+  chip:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.body-text}"
+    rounded: "{rounded.pill}"
+    padding: "6px 10px"
+  chip-hover:
+    backgroundColor: "{colors.chip-hover}"
+    textColor: "{colors.sky-ink}"
+  card:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.card}"
+    padding: "0"
   select:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
@@ -117,15 +176,16 @@ components:
 
 **Creative North Star: "The Construction Sheet Dossier"**
 
-The portfolio reads as a technical drawing sheet that happens to hold a person: paper ground, visible hairlines, hatch-filled margins, and square-cornered evidence. The light field is the point. A single dark terminal panel carries the only concentration of ink, so the eye lands on the identity and the proof rather than on a themed background.
+The portfolio reads as a wide technical drawing sheet that happens to hold a person: paper ground, visible hairlines, hatch-filled margins, and square-cornered evidence. The light field is the point. A single dark terminal panel carries the only concentration of ink, so the eye lands on the identity and the proof rather than on a themed background.
 
-The system joins Tailwind's documentation construct with b0f's personal dossier. Tailwind supplies the oversized tight display type, sky signal, diagonal gutter hatch, and the windowed code panel. b0f supplies the centered 700px column, bracket-marked section titles, mono metadata, and list-first evidence. Components stay quiet; type and hairlines do the structural work.
+The system joins Tailwind's documentation construct with b0f's personal dossier. Tailwind supplies the oversized tight display type, the 1120px ruled sheet, sky signal, diagonal gutter hatch, the windowed code panel, and the sticky left-rail section index. b0f supplies the mono metadata, bracket-marked section titles, and list-first evidence. Components stay quiet; type, rules, and the sheet grid do the structural work.
 
 **Key Characteristics:**
-- Paper-light ground with 1px gray hairlines and a 10px diagonal hatch in the outer gutters.
+- Paper-light 1120px sheet with 1px gray hairlines and 40px diagonal-hatch gutters outside it.
+- At 900px and wider, every section is a 240px heading rail plus a flexible content column.
 - Figtree display and body, JetBrains Mono for handles, dates, counts, and code.
 - A single dark slate terminal panel as the only large dark surface.
-- Sky blue reserved for links, tokens, and interactive hover.
+- Sky blue reserved for links, inline code, tokens, and interactive hover.
 - Bracket corners on section headings; pill buttons and chips; no filled heading bars.
 
 ## Colors
@@ -133,25 +193,35 @@ The system joins Tailwind's documentation construct with b0f's personal dossier.
 A near-neutral paper system with one signal hue and one dark instrument.
 
 ### Primary
-- **Signal Sky** (#0ea5e9): Brand dot, terminal tokens, chip hover border, selection tint. It never fills a page region.
-- **Deep Signal** (#0369a1): Link text, primary button hover, focus rings. This is the accessible text weight of the same signal.
+- **Signal Sky** (#0ea5e9): Brand dot, terminal prompts, chip hover border, selection tint. It never fills a page region.
+- **Deep Signal** (#0369a1): Link text, inline code, primary button hover, focus rings. This is the accessible text weight of the same signal.
+- **Signal Wash** (#e0f2fe): Brand-dot ring, focus halo, chip-hover ground when a lighter tint is needed.
+- **Selection Wash** (#bae6fd) on **Selection Ink** (#0c4a6e): Text selection.
+- **Chip Hover** (#f0f9ff): Skill chip hover ground.
 
 ### Neutral
 - **Sheet Paper** (#fafafa): Page field.
 - **Sheet White** (#ffffff): Cards, chips, inputs; anything that sits above the paper.
+- **Sheet Muted** (#f5f5f5): Nav hover, scrollbar track.
 - **Pencil Ink** (#0a0a0a): Headings, primary buttons, active nav.
-- **Graphite** (#171717): Body-adjacent titles and dark button text.
+- **Graphite** (#171717): Article titles and dark button text.
 - **Note Gray** (#525252): Body copy and nav links at rest.
 - **Fine Gray** (#737373): Dates, metadata, footer, secondary labels.
 - **Hairline** (#e5e5e5): Section rules, chip borders, card borders.
-- **Hairline Strong** (#d4d4d4): Input borders, outlined button borders, avatar edge.
+- **Hairline Strong** (#d4d4d4): Input borders, outlined button borders, avatar edge, nav CTA border.
+- **Line Dashed** (#c7c7c7): Scrollbar thumb, legacy dashed rule.
 - **Bracket Gray** (#a3a3a3): Section-heading bracket corners.
 
 ### Dark Instrument
-- **Terminal Slate** (#0f172a): The `whoami` code panel only.
+- **Terminal Slate** (#0f172a): The `whoami` code panel.
+- **Terminal Bar** (#0b1120): Window header.
 - **Terminal Line** (#1e293b): Panel border and header rule.
+- **Terminal Dot** (#334155): Window dots.
 - **Terminal Text** (#cbd5e1): Prompt output.
 - **Terminal Muted** (#94a3b8): Window title.
+- **Terminal Prompt** (#7dd3fc): Shell prompt and cursor.
+- **Terminal Path** (#f0abfc): Paths and link tokens.
+- **Terminal Output** (#e2e8f0): Answers printed by a command.
 
 **The Paper Rule.** The page background stays #fafafa. Dark is an instrument, not a theme; only the terminal panel and its tokens may go dark.
 
@@ -163,27 +233,33 @@ A near-neutral paper system with one signal hue and one dark instrument.
 **Body Font:** Figtree (with ui-sans-serif, system-ui, sans-serif)
 **Label/Mono Font:** JetBrains Mono (with ui-monospace, monospace)
 
-**Character:** Figtree's compact geometric grotesk gives the page its Tailwind-like confidence at large sizes and remains plain at 14–15px. JetBrains Mono is a measuring voice: handles, dates, counts, prompts, and code, never running prose.
+**Character:** Figtree's compact geometric grotesk carries the sheet at 28–92px and stays plain at 13–17px. JetBrains Mono is a measuring voice: handles, dates, counts, prompts, and code, never running prose.
 
 ### Hierarchy
-- **Display** (800, clamp(2.5rem, 6vw, 3.5rem), 0.98): Page titles such as Writeups and Portfolio.
-- **Hero name** (800, clamp(2.25rem, 4.8vw, 3rem), 1): The single zoovasoup name in the profile header.
-- **Headline** (700, 1.5rem, 1.15): Bracket section headings.
-- **Title** (600, 15px, 1.15): Article and project names.
-- **Body** (400, 15px, 1.6): Prose at 62ch maximum; article copy at 13px.
+- **Display** (800, clamp(3.25rem, 6.5vw, 5.75rem), 0.92, -0.04em): The name and page titles. It is the loudest thing on the sheet. Mobile: 2.5rem for the name, 3rem for page titles.
+- **Headline** (700, 1.75rem, 1.15): Section titles in the left rail.
+- **Headline Small** (700, 1.6rem, 1.15): Section titles below 900px.
+- **Title** (600, 18px, 1.15): Project names and card headings.
+- **Lead** (400, 17px, 1.55): The hero statement.
+- **Body** (400, 16px, 1.7): Section prose at 68ch maximum.
+- **Body Small** (400, 14px, 1.55): Article descriptions and list rows.
+- **Small** (400, 13px, 1.6): Buttons, badges, secondary controls.
 - **Label** (JetBrains Mono 500, 12px, 0.02em): Handles, dates, technology lists, footer, filter labels. Uppercase 12px at 0.12em only for section sub-labels.
+- **Base** (400, 15px, 1.6): Navigation, email-style metadata, and the page default before a role takes over.
 
 **The Mono Is Metadata Rule.** Monospace never carries a paragraph. If JetBrains Mono appears, it is code, a label, a date, or a measurement.
 
 ## Layout
 
-The page column is centered: header 700px, sections 664px, both with a 20px sides inset on mobile. Two 40px hatch rails sit immediately outside the 700px column, each bounded by a 1px hairline on both sides; they are hidden at 768px and below. The sticky navigation is 60px tall with a blurred white ground and a single bottom hairline. Section rules are full-bleed 1px hairlines.
+The sheet is 1120px wide, centered with a 24px minimum side inset. Two 40px hatch rails sit immediately outside the 1120px sheet, each bounded by a 1px hairline; they are hidden at 1024px and below. The sticky navigation is 64px tall with a blurred white ground, a bottom hairline, links right, and a boxed GitHub CTA.
 
-The profile header is a three-column grid: 108px avatar, flexible identity column, 236px terminal, 24px gaps. At 860px the terminal moves to a full-width second row. Section rhythm is 22px vertical padding, a bracket heading with 22px top and 12px bottom margin, then list rows or cards. Project cards sit in a 16px vertical stack.
+The profile header is a three-column grid: 108px avatar, flexible identity column, 460px terminal, 32px gaps. The display name, lead statement, inline-code signals, mono meta, and black CTA live in the middle column. At 1080px the terminal moves to a full-width second row.
+
+At 900px and wider, sections with a heading become a 240px left rail plus a flexible content column with a 48px gap; the heading is sticky at 88px from the top. Project sections are exempt and use a two-column card grid instead. Section rules are full-bleed hairline. Section rhythm is 36px vertical padding. The intro Bio section uses the same rail after the header.
 
 ## Elevation & Depth
 
-The system is flat by default and separated by hairlines. Depth appears only where a surface is interactive or instrument-like: cards lift 2px on hover under a soft offset shadow, the avatar carries a low ambient shadow, and the terminal sits above the paper with a deep slate shadow. No decorative halo, glass, or bevel.
+The system is flat by default and separated by hairlines. Depth appears only where a surface is interactive or instrument-like: project cards lift 2px on hover under a soft offset shadow, the avatar carries a low ambient shadow, and the terminal sits above the paper with a deep slate shadow. No decorative halo, glass, or bevel.
 
 ### Shadow Vocabulary
 - **Card rest** (`0 1px 2px rgba(10, 10, 10, 0.04), 0 18px 32px -26px rgba(10, 10, 10, 0.4)`): Project cards at rest.
@@ -195,26 +271,28 @@ The system is flat by default and separated by hairlines. Depth appears only whe
 
 ## Shapes
 
-Corners describe the object: avatars and cards 12–14px, inputs 8px, nav links 6px, pills and chips fully round (999px), terminal 10px. Section headings carry 8px L-shaped bracket corners rather than a box or fill. The avatar is a rounded square, never a circle. Buttons are pill-shaped and borderless or hairline-outlined; the primary is solid ink.
+Corners describe the object: project cards 16px, avatars and lead containers 14px, large panels 12px, inputs 8px, nav links 6px, boxed nav CTA 4px, pills and chips fully round (999px), terminal 10px. Section headings carry 10px L-shaped bracket corners rather than a box or fill. The avatar is a rounded square, never a circle. Buttons are pill-shaped and borderless or hairline-outlined; the primary is solid ink.
 
 ## Components
 
 ### Buttons
 - **Shape:** Fully rounded pill (999px), 1px border.
-- **Primary:** Ink ground (#0a0a0a), white text, 8px 16px padding, 13px 600 label. Hover shifts to Deep Signal (#0369a1) and lifts 1px.
+- **Primary:** Ink ground (#0a0a0a), white text, 10px 20px padding, 14px 600 label. Hover shifts to Deep Signal (#0369a1) and lifts 1px.
 - **Outline:** White ground with Hairline Strong border, ink text, 6px 14px padding, 12px 600 label. Hover inverts to ink ground with white text.
+- **Quiet:** 14px 600 ink text with 10px 4px padding; hover turns Deep Signal.
 - **Focus:** 2px Deep Signal outline at 2px offset.
 
 ### Chips
 - **Style:** White ground, 1px hairline, 999px radius, 6px 10px padding, 12px mono text in Graphite.
-- **State:** Hover gains a Signal Sky border and #f0f9ff ground with Deep Signal text. Chips wrap in rows; they do not scroll.
+- **State:** Hover gains a Signal Sky border, Chip Hover ground, and Deep Signal text. Chips wrap in static rows; they never scroll.
 
 ### Cards / Containers
-- **Corner Style:** 12px.
+- **Corner Style:** 16px, clipped.
 - **Background:** Sheet White.
 - **Shadow Strategy:** Card rest, then Card hover with a 2px lift.
 - **Border:** 1px Hairline; Hairline Strong on hover.
-- **Internal Padding:** 16px, with a 20px gap between the 208×128 image and the copy.
+- **Internal Padding:** 18px 20px 20px for the copy block under a full-width 240px preview plate.
+- **Grid:** Two columns at 900px and wider; one column below.
 
 ### Inputs / Fields
 - **Style:** White ground, 1px Hairline Strong, 8px radius, 7px 11px padding, 12px mono text.
@@ -222,20 +300,21 @@ Corners describe the object: avatars and cards 12–14px, inputs 8px, nav links 
 - **Labels:** 12px mono Note Gray, inline with the control.
 
 ### Navigation
-- Sticky, 60px tall (56px on mobile), white at 86% opacity with a 14px backdrop blur and a bottom hairline. The brand sits left with an 8px sky dot ringed by #e0f2fe; links sit right at 14px/500 in Note Gray, 6px 10px radius, hovering to Sheet Muted and Ink. On mobile the links stay in one row at 12px.
+- Sticky, 64px tall (56px on mobile), white at 86% opacity with a 14px backdrop blur and a bottom hairline. The brand sits left with an 8px sky dot ringed by #e0f2fe; links sit right at 14px/500 in Note Gray, 6px 10px radius, hovering to Sheet Muted and Ink. A boxed 13px/600 GitHub CTA with a 4px radius sits at the far right. The CTA hides below 768px; links stay in one row at 12px on mobile.
 
 ### Signature Terminal
-- A 236px dark slate panel in the profile header, with an 8px dot row and a mono window title. Content is a shell transcript: `$` prompts in #7dd3fc, output in #e2e8f0, paths in #f0abfc, and a blinking 6×12px cursor. Decorative to assistive technology because the same facts sit in the identity column.
+- A 460px dark slate panel in the profile header, with an 8px dot row and a mono window title. Content is a shell transcript: `$` prompts in #7dd3fc, output in #e2e8f0, paths in #f0abfc, and a blinking 6×12px cursor. Decorative to assistive technology because the same facts sit in the identity column.
 
 ### Bracket Heading
-- Inline heading with a fit-content width and eight background-gradient corner marks (8px long, 1px wide) in Bracket Gray. No background fill, no border, no shadow. On flex sections the heading is 100% wide with `align-self: flex-start` so the brackets still hug the text.
+- Inline heading with a fit-content width and eight background-gradient corner marks (10px long, 1px wide) in Bracket Gray. No background fill, no border, no shadow. In the 240px left rail the heading is sticky at 88px and may wrap to two or three lines.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** draw section separation with a full-bleed 1px Hairline.
-- **Do** keep the profile header's three-column composition: avatar, identity, terminal.
-- **Do** set metadata in JetBrains Mono at 12px and body copy in Figtree at 13–15px.
+- **Do** keep the profile header's three-column composition on wide screens: avatar, identity, terminal.
+- **Do** give every wide section a 240px heading rail and a content column.
+- **Do** set metadata in JetBrains Mono at 12px, body copy at 14–16px, and display type at 28–92px.
 - **Do** use bracket corners on every section heading, sized to the text.
 - **Do** reserve #0f172a for the terminal and its tokens.
 - **Do** let project cards lift 2px and deepen their shadow on hover.
@@ -248,3 +327,4 @@ Corners describe the object: avatars and cards 12–14px, inputs 8px, nav links 
 - **Don't** put mono type in paragraphs or use it to decorate non-technical copy.
 - **Don't** turn the page dark, add glass cards, gradient text, or glowing edges.
 - **Don't** auto-scroll the skills chips; they wrap statically.
+- **Don't** let the section content start at the page edge once the rail is active; the rail is 240px and the content starts after it.
