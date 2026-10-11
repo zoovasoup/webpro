@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Project preview placeholder">
+  <rect width="800" height="500" fill="#0f172a"/>
+  <g stroke="#1e293b" stroke-width="1">
+    <path d="M0 100h800M0 200h800M0 300h800M0 400h800"/>
+    <path d="M100 0v500M200 0v500M300 0v500M400 0v500M500 0v500M600 0v500M700 0v500"/>
+  </g>
+  <g fill="none" stroke="#7dd3fc" stroke-width="2">
+    <path d="M40 40h24M40 40v24"/>
+    <path d="M760 40h-24M760 40v24"/>
+    <path d="M40 460h24M40 460v-24"/>
+    <path d="M760 460h-24M760 460v-24"/>
+  </g>
+  <text x="400" y="252" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="22" letter-spacing="6" text-anchor="middle">PROJECT PREVIEW</text>
+  <text x="400" y="286" fill="#64748b" font-family="ui-monospace, monospace" font-size="14" letter-spacing="3" text-anchor="middle">screenshot pending</text>
+</svg>
