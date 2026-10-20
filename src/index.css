@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #fafafa;
+  --ink: #0a0a0a;
+  --muted: #525252;
+  --sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  background: var(--bg);
+}
+
+.sheet {
+  width: min(1120px, 100% - 48px);
+  margin-inline: auto;
+  padding: 56px 0;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 3rem;
+  line-height: 0.95;
+  color: var(--ink);
+}
+
+code {
+  font-family: var(--mono);
+}
