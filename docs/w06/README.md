@@ -86,4 +86,4 @@ Fitur tambahan: filter platform/kesulitan, reset filter, hapus entri, dan ringka
 
 ## Catatan
 
-Data masih in-memory; refresh mengembalikan empat entri awal. Backend/API akan disambungkan pada Pekan 11. Portofolio statis sebelumnya diarsipkan di `legacy/`.
+Data masih in-memory; refresh mengembalikan empat entri awal. Backend/API akan disambungkan pada Pekan 11. Portofolio statis sebelumnya diarsipkan di branch Git `legacy`.

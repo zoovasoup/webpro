@@ -1,6 +1,6 @@
 # CTF Writeups — Frontend
 
-A single-page CTF writeup tracker for [zoovasoup](https://github.com/zoovasoup), built with React 19 and Vite for the **BAB 6 — React Dasar** assignment. This is the frontend base for the fullstack build in Pekan 11.
+A personal portfolio and CTF writeup tracker for [zoovasoup](https://github.com/zoovasoup), built with React 19 and Vite for the **BAB 6 — React Dasar** assignment. This is the frontend base for the fullstack build in Pekan 11.
 
 ## Run
 
@@ -9,7 +9,18 @@ npm install
 npm run dev
 ```
 
-Open **http://localhost:5173/**.
+Open **http://localhost:5173/** for the tracker. The portfolio starts at
+`/home.html`; `/portfolio.html`, `/profile.html`, and `/writeups.html` are
+directly loadable React pages. The archive retains the original sample entries
+and filters, separate from the editable tracker.
+
+Deploy the entire `dist/` directory together. If you previously served the
+archived source folder, redirect `/legacy/index.html` to `/home.html` and the
+other three `/legacy/*.html` URLs to their same-named root pages.
+
+The local `legacy` branch contains the standalone HTML/CSS site. To inspect or
+redeploy it without changing this checkout, run `git worktree add ../webpro-static legacy`
+and serve that directory as static files. No data conversion is needed.
 
 ```bash
 npm run build    # production build to dist/
@@ -42,7 +53,7 @@ src/
     WriteupCard.jsx           one writeup
     EmptyState.jsx            "Belum ada data writeup"
   index.css                   design tokens + layout
-legacy/                       earlier static HTML/CSS portfolio
+  portfolio/                  React portfolio pages, navigation, clock, archive filters
 docs/screenshots/w06/         assignment screenshots
 docs/w06/README.md            assignment writeup
 ```
