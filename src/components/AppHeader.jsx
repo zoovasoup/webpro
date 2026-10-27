@@ -15,7 +15,7 @@ export default function AppHeader({ total, onAddClick, children }) {
           <button type="button" className="btn-primary" onClick={onAddClick}>
             Tambah writeup
           </button>
-          <a href="home.html">Portfolio home</a>
+          <a href="/">Portfolio home</a>
           <span className="page-head-count">{total} writeup tercatat</span>
         </div>
       </div>

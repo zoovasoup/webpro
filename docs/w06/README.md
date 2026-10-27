@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-Dev server berjalan di **http://localhost:5173/**.
+Dev server berjalan di **http://localhost:5173/**. Buka `/tracker.html` untuk aplikasi tracker.
 
 ![npm run dev di localhost:5173](../screenshots/w06/00-dev-server.png)
 

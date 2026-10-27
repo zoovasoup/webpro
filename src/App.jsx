@@ -62,7 +62,7 @@ export default function App() {
           zoovasoup
         </a>
         <div className="nav-links">
-          <a className="active" href="/" aria-current="page">
+          <a className="active" href="/tracker.html" aria-current="page">
             Writeups
           </a>
         </div>

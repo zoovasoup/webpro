@@ -9,13 +9,13 @@ npm install
 npm run dev
 ```
 
-Open **http://localhost:5173/** for the tracker. The portfolio starts at
-`/home.html`; `/portfolio.html`, `/profile.html`, and `/writeups.html` are
+Open **http://localhost:5173/** for the portfolio home or `/tracker.html` for the tracker.
+The pages `/portfolio.html`, `/profile.html`, and `/writeups.html` are
 directly loadable React pages. The archive retains the original sample entries
 and filters, separate from the editable tracker.
 
 Deploy the entire `dist/` directory together. If you previously served the
-archived source folder, redirect `/legacy/index.html` to `/home.html` and the
+archived source folder, redirect `/legacy/index.html` to `/` and the
 other three `/legacy/*.html` URLs to their same-named root pages.
 
 The local `legacy` branch contains the standalone HTML/CSS site. To inspect or

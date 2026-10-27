@@ -18,7 +18,7 @@ A single-page CTF writeup tracker: a header with live stats, a controlled form t
 - Delete a writeup; when the list is empty, show "Belum ada data writeup".
 - Show live totals: total, solved, in progress, platforms.
 - Frontend only. No persistence, authentication, API, router, or backend; the data is in-memory sample data for the assignment.
-- The portfolio runs in React at `/home.html`; the `legacy` Git branch preserves the static site.
+- The portfolio runs in React at `/`; the `legacy` Git branch preserves the static site.
 ## Brand Commitments
 - Public handle: zoovasoup.
 - Binding visual direction: combine the style of https://tailwindcss.com/ and https://b0f.ru/.
