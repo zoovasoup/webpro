@@ -60,6 +60,7 @@ docs/w06/README.md            assignment writeup
 
 ## Docs
 
+- [React site screenshots (desktop and mobile)](docs/screenshots/react/README.md)
 - [Assignment screenshots and notes](docs/w06/README.md)
 - [Product context](PRODUCT.md)
 - [Design system](DESIGN.md)
