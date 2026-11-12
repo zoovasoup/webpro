@@ -5,6 +5,7 @@ export default function WriteupList({
   writeups,
   total,
   onDelete,
+  onEdit,
   onReset,
 }) {
   if (writeups.length === 0) {
@@ -14,7 +15,7 @@ export default function WriteupList({
   return (
     <div className="writeup-list">
       {writeups.map((writeup) => (
-        <WriteupCard key={writeup.id} writeup={writeup} onDelete={onDelete} />
+        <WriteupCard key={writeup.id} writeup={writeup} onDelete={onDelete} onEdit={onEdit} />
       ))}
     </div>
   )

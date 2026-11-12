@@ -1,13 +1,37 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import AppHeader from './components/AppHeader'
 import FilterBar from './components/FilterBar'
 import StatsPanel from './components/StatsPanel'
 import WriteupForm from './components/WriteupForm'
 import WriteupList from './components/WriteupList'
-import { initialWriteups } from './data/writeups'
+async function request(path = '', method = 'GET', data) {
+  const response = await fetch('/api/writeups' + path, {
+    method,
+    ...(data && { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }),
+  })
+  if (!response.ok) {
+    const problem = await response.json().catch(() => null)
+    throw new Error([problem?.message || 'API tidak tersedia.'].flat().join(' '))
+  }
+  return response.json()
+}
 
 export default function App() {
-  const [writeups, setWriteups] = useState(initialWriteups)
+  const [writeups, setWriteups] = useState([])
+  const [editing, setEditing] = useState(null)
+  const [pending, setPending] = useState(false)
+  const [loaded, setLoaded] = useState(false)
+  const [error, setError] = useState('')
+  const [attempt, setAttempt] = useState(0)
+
+  useEffect(() => {
+    let active = true
+    setError('')
+    request().then(entries => {
+      if (active) { setWriteups(entries); setLoaded(true) }
+    }).catch(() => { if (active) setError('Gagal memuat writeup. Periksa koneksi API.') })
+    return () => { active = false }
+  }, [attempt])
   const [filters, setFilters] = useState({ platform: 'all', difficulty: 'all' })
 
   const platforms = useMemo(
@@ -27,16 +51,36 @@ export default function App() {
     [writeups, filters],
   )
 
-  function addWriteup(data) {
-    setWriteups((current) => [
-      { ...data, id: crypto.randomUUID() },
-      ...current,
-    ])
-    setFilters({ platform: 'all', difficulty: 'all' })
+  async function mutate(action) {
+    setPending(true)
+    setError('')
+    try { await action(); return true }
+    catch (err) { setError(err.message); return false }
+    finally { setPending(false) }
+  }
+
+  function saveWriteup(data) {
+    return mutate(async () => {
+      const saved = editing ? await request('/' + editing.id, 'PATCH', data) : await request('', 'POST', data)
+      setWriteups(current => editing ? current.map(item => item.id === saved.id ? saved : item) : [saved, ...current])
+      setEditing(null)
+      resetFilters()
+    })
   }
 
   function deleteWriteup(id) {
-    setWriteups((current) => current.filter((writeup) => writeup.id !== id))
+    return mutate(async () => {
+      await request('/' + id, 'DELETE')
+      setWriteups(current => current.filter(item => item.id !== id))
+      if (editing?.id === id) setEditing(null)
+    })
+  }
+
+  function openForm(entry) {
+    if (pending || !loaded) return
+    setEditing(entry)
+    setError('')
+    requestAnimationFrame(focusForm)
   }
 
   function changeFilter(field, value) {
@@ -72,13 +116,15 @@ export default function App() {
       </nav>
 
       <main className="sheet">
-        <AppHeader total={writeups.length} onAddClick={focusForm}>
+        <AppHeader total={writeups.length} onAddClick={() => openForm(null)}>
           <StatsPanel writeups={writeups} />
         </AppHeader>
 
-        <div className="workspace">
+        {error && <p role="alert">{error} {!loaded && <button onClick={() => setAttempt(n => n + 1)}>Coba lagi</button>}</p>}
+        {!loaded && !error && <p role="status">Memuat writeup…</p>}
+        {loaded && <div className="workspace" inert={pending}>
           <aside className="tools">
-            <WriteupForm onAdd={addWriteup} />
+            <WriteupForm key={editing?.id ?? 'new'} entry={editing} onSave={saveWriteup} onCancel={() => openForm(null)} />
           </aside>
 
           <section className="entries" aria-labelledby="entries-title">
@@ -104,10 +150,11 @@ export default function App() {
               writeups={filteredWriteups}
               total={writeups.length}
               onDelete={deleteWriteup}
+              onEdit={openForm}
               onReset={resetFilters}
             />
           </section>
-        </div>
+        </div>}
       </main>
 
       <footer>

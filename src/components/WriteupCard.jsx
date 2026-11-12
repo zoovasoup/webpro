@@ -10,7 +10,7 @@ function statusClass(status) {
   return status === 'Solved' ? 'status-solved' : 'status-progress'
 }
 
-export default function WriteupCard({ writeup, onDelete }) {
+export default function WriteupCard({ writeup, onDelete, onEdit }) {
   return (
     <article className="writeup-card">
       <div className="writeup-card-top">
@@ -27,6 +27,7 @@ export default function WriteupCard({ writeup, onDelete }) {
           <span className={`status ${statusClass(writeup.status)}`}>
             {writeup.status}
           </span>
+          <button type="button" className="delete-button" onClick={() => onEdit(writeup)} aria-label={`Ubah ${writeup.title}`}>Ubah</button>
           <button
             type="button"
             className="delete-button"

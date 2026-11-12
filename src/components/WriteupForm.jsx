@@ -12,8 +12,8 @@ const emptyForm = () => ({
   notes: '',
 })
 
-export default function WriteupForm({ onAdd }) {
-  const [form, setForm] = useState(emptyForm)
+export default function WriteupForm({ entry, onSave, onCancel }) {
+  const [form, setForm] = useState(() => entry ? Object.fromEntries(Object.keys(emptyForm()).map(key => [key, entry[key]])) : emptyForm())
 
   function update(field) {
     return (event) => {
@@ -21,24 +21,24 @@ export default function WriteupForm({ onAdd }) {
     }
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
     const title = form.title.trim()
     if (!title) return
 
-    onAdd({
+    const saved = await onSave({
       ...form,
       title,
       notes: form.notes.trim(),
     })
-    setForm(emptyForm())
+    if (saved && !entry) setForm(emptyForm())
   }
 
   const canSubmit = form.title.trim().length > 0
 
   return (
     <form id="writeup-form" className="form-card" onSubmit={handleSubmit}>
-      <h2 className="bracket">Tambah writeup</h2>
+      <h2 className="bracket">{entry ? 'Ubah writeup' : 'Tambah writeup'}</h2>
 
       <label className="field">
         <span>Judul</span>
@@ -107,8 +107,9 @@ export default function WriteupForm({ onAdd }) {
       </label>
 
       <button type="submit" className="btn-primary btn-block" disabled={!canSubmit}>
-        Tambah
+        {entry ? 'Simpan perubahan' : 'Tambah'}
       </button>
+      {entry && <button type="button" onClick={onCancel}>Batal</button>}
     </form>
   )
 }
