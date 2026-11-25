@@ -3,21 +3,25 @@ import AppHeader from './components/AppHeader'
 import FilterBar from './components/FilterBar'
 import StatsPanel from './components/StatsPanel'
 import WriteupForm from './components/WriteupForm'
+import AdminLogin from './components/AdminLogin'
 import WriteupList from './components/WriteupList'
-async function request(path = '', method = 'GET', data) {
+async function request(path = '', method = 'GET', data, token) {
   const response = await fetch('/api/writeups' + path, {
     method,
-    ...(data && { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }),
+    headers: { ...(token && { Authorization: `Bearer ${token}` }), ...(data && { 'Content-Type': 'application/json' }) },
+    body: data && JSON.stringify(data),
   })
   if (!response.ok) {
     const problem = await response.json().catch(() => null)
-    throw new Error([problem?.message || 'API tidak tersedia.'].flat().join(' '))
+    throw Object.assign(new Error([problem?.message || 'API tidak tersedia.'].flat().join(' ')), { status: response.status })
   }
   return response.json()
 }
 
 export default function App() {
   const [writeups, setWriteups] = useState([])
+  const [token, setToken] = useState('')
+  function logout() { setToken(''); setEditing(null) }
   const [editing, setEditing] = useState(null)
   const [pending, setPending] = useState(false)
   const [loaded, setLoaded] = useState(false)
@@ -55,13 +59,13 @@ export default function App() {
     setPending(true)
     setError('')
     try { await action(); return true }
-    catch (err) { setError(err.message); return false }
+    catch (err) { if (err.status === 401) logout(); setError(err.message); return false }
     finally { setPending(false) }
   }
 
   function saveWriteup(data) {
     return mutate(async () => {
-      const saved = editing ? await request('/' + editing.id, 'PATCH', data) : await request('', 'POST', data)
+      const saved = editing ? await request('/' + editing.id, 'PATCH', data, token) : await request('', 'POST', data, token)
       setWriteups(current => editing ? current.map(item => item.id === saved.id ? saved : item) : [saved, ...current])
       setEditing(null)
       resetFilters()
@@ -70,7 +74,7 @@ export default function App() {
 
   function deleteWriteup(id) {
     return mutate(async () => {
-      await request('/' + id, 'DELETE')
+      await request('/' + id, 'DELETE', undefined, token)
       setWriteups(current => current.filter(item => item.id !== id))
       if (editing?.id === id) setEditing(null)
     })
@@ -116,7 +120,7 @@ export default function App() {
       </nav>
 
       <main className="sheet">
-        <AppHeader total={writeups.length} onAddClick={() => openForm(null)}>
+        <AppHeader total={writeups.length} onAddClick={token ? () => openForm(null) : null}>
           <StatsPanel writeups={writeups} />
         </AppHeader>
 
@@ -124,7 +128,8 @@ export default function App() {
         {!loaded && !error && <p role="status">Memuat writeup…</p>}
         {loaded && <div className="workspace" inert={pending}>
           <aside className="tools">
-            <WriteupForm key={editing?.id ?? 'new'} entry={editing} onSave={saveWriteup} onCancel={() => openForm(null)} />
+            {token ? <><button type="button" className="delete-button" onClick={logout}>Keluar admin</button>
+            <WriteupForm key={editing?.id ?? 'new'} entry={editing} onSave={saveWriteup} onCancel={() => openForm(null)} /></> : <AdminLogin onLogin={value => { setToken(value); setError('') }} />}
           </aside>
 
           <section className="entries" aria-labelledby="entries-title">
@@ -149,8 +154,8 @@ export default function App() {
             <WriteupList
               writeups={filteredWriteups}
               total={writeups.length}
-              onDelete={deleteWriteup}
-              onEdit={openForm}
+              onDelete={token ? deleteWriteup : null}
+              onEdit={token ? openForm : null}
               onReset={resetFilters}
             />
           </section>

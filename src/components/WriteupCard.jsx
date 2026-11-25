@@ -27,15 +27,15 @@ export default function WriteupCard({ writeup, onDelete, onEdit }) {
           <span className={`status ${statusClass(writeup.status)}`}>
             {writeup.status}
           </span>
-          <button type="button" className="delete-button" onClick={() => onEdit(writeup)} aria-label={`Ubah ${writeup.title}`}>Ubah</button>
-          <button
+          {onEdit && <button type="button" className="delete-button" onClick={() => onEdit(writeup)} aria-label={`Ubah ${writeup.title}`}>Ubah</button>}
+          {onDelete && <button
             type="button"
             className="delete-button"
             onClick={() => onDelete(writeup.id)}
             aria-label={`Hapus ${writeup.title}`}
           >
             Hapus
-          </button>
+          </button>}
         </div>
       </div>
 
