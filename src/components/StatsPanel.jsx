@@ -1,10 +1,10 @@
+import { summarizeWriteups } from '../lib/writeups'
+
 export default function StatsPanel({ writeups }) {
-  const solved = writeups.filter((writeup) => writeup.status === 'Solved').length
-  const inProgress = writeups.length - solved
-  const platforms = new Set(writeups.map((writeup) => writeup.platform)).size
+  const { total, solved, inProgress, platforms } = summarizeWriteups(writeups)
 
   const summary = ` stats
-total        ${writeups.length}
+total        ${total}
 solved       ${solved}
 in progress  ${inProgress}
 platforms    ${platforms}`

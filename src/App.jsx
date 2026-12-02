@@ -5,6 +5,10 @@ import StatsPanel from './components/StatsPanel'
 import WriteupForm from './components/WriteupForm'
 import AdminLogin from './components/AdminLogin'
 import WriteupList from './components/WriteupList'
+import useDebouncedValue from './hooks/useDebouncedValue'
+import { filterWriteups } from './lib/writeups'
+
+const PAGE_SIZE = 6
 async function request(path = '', method = 'GET', data, token) {
   const response = await fetch('/api/writeups' + path, {
     method,
@@ -36,7 +40,9 @@ export default function App() {
     }).catch(() => { if (active) setError('Gagal memuat writeup. Periksa koneksi API.') })
     return () => { active = false }
   }, [attempt])
-  const [filters, setFilters] = useState({ platform: 'all', difficulty: 'all' })
+  const [filters, setFilters] = useState({ platform: 'all', difficulty: 'all', query: '' })
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
+  const debouncedQuery = useDebouncedValue(filters.query)
 
   const platforms = useMemo(
     () => [...new Set(writeups.map((writeup) => writeup.platform))].sort(),
@@ -44,16 +50,14 @@ export default function App() {
   )
 
   const filteredWriteups = useMemo(
-    () =>
-      writeups.filter((writeup) => {
-        const platformMatch =
-          filters.platform === 'all' || writeup.platform === filters.platform
-        const difficultyMatch =
-          filters.difficulty === 'all' || writeup.difficulty === filters.difficulty
-        return platformMatch && difficultyMatch
-      }),
-    [writeups, filters],
+    () => filterWriteups(writeups, { ...filters, query: debouncedQuery }),
+    [writeups, filters, debouncedQuery],
   )
+  const visibleWriteups = filteredWriteups.slice(0, visibleCount)
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE)
+  }, [filters.platform, filters.difficulty, debouncedQuery])
 
   async function mutate(action) {
     setPending(true)
@@ -92,7 +96,7 @@ export default function App() {
   }
 
   function resetFilters() {
-    setFilters({ platform: 'all', difficulty: 'all' })
+    setFilters({ platform: 'all', difficulty: 'all', query: '' })
   }
 
   function focusForm() {
@@ -152,12 +156,21 @@ export default function App() {
             </div>
 
             <WriteupList
-              writeups={filteredWriteups}
+              writeups={visibleWriteups}
               total={writeups.length}
               onDelete={token ? deleteWriteup : null}
               onEdit={token ? openForm : null}
               onReset={resetFilters}
             />
+            {visibleWriteups.length < filteredWriteups.length && (
+              <button
+                type="button"
+                className="load-more"
+                onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+              >
+                Muat {Math.min(PAGE_SIZE, filteredWriteups.length - visibleWriteups.length)} writeup lagi
+              </button>
+            )}
           </section>
         </div>}
       </main>

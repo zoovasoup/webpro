@@ -1,14 +1,5 @@
-function formatDate(value) {
-  return new Date(`${value}T00:00:00`).toLocaleDateString('id-ID', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  })
-}
+import { formatDate, statusClass } from '../lib/writeups'
 
-function statusClass(status) {
-  return status === 'Solved' ? 'status-solved' : 'status-progress'
-}
 
 export default function WriteupCard({ writeup, onDelete, onEdit }) {
   return (

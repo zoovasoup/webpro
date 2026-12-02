@@ -8,7 +8,8 @@ export default function FilterBar({
   onChange,
   onReset,
 }) {
-  const active = filters.platform !== 'all' || filters.difficulty !== 'all'
+  const active =
+    filters.platform !== 'all' || filters.difficulty !== 'all' || filters.query.trim() !== ''
 
   return (
     <div className="filter-card">
@@ -21,6 +22,16 @@ export default function FilterBar({
         )}
       </div>
 
+      <label className="field">
+        <span>Cari</span>
+        <input
+          id="filter-query"
+          type="search"
+          placeholder="Judul atau catatan"
+          value={filters.query}
+          onChange={(event) => onChange('query', event.target.value)}
+        />
+      </label>
       <div className="field-row">
         <label className="field">
           <span>Platform</span>

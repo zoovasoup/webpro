@@ -1,4 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+/* Self-hosted so first paint does not wait on a third-party stylesheet. */
+@font-face {
+  font-family: 'Figtree Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url('/fonts/figtree-latin.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2-variations');
+}
 
 :root {
   --bg: #fafafa;
@@ -26,8 +41,8 @@
   --code-text: #cbd5e1;
   --code-muted: #94a3b8;
   --code-prompt: #7dd3fc;
-  --sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 }
 
 *,
@@ -491,6 +506,23 @@ nav {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
+}
+
+.load-more {
+  display: block;
+  margin: 1rem auto 0;
+  padding: 0.5rem 1rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.load-more:hover {
+  border-color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .link-button {
